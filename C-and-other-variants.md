@@ -1,7 +1,3 @@
-# Notes
-
-**DISCLAIMER:** These might not be accurate, however I will document what helps me solve as many problems as possible and then edit or adjust anything that turns out to be detrimental later on.
-
 ***
 
 ### You can cast double values to integer variables when it gets too big and there seems to be no effect?
