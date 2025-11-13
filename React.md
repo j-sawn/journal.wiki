@@ -25,6 +25,7 @@
 
 * **Capitalised**
 * Can be used to store HTML code (good for reducing repetition)
+
 * Call it outside the HTML part of the code
   * Similar to a Javascript function but with the same inside as the HTML part
 ```
@@ -34,6 +35,9 @@ function [NAME OF COMPONENT]() {
 ```
 
 * Call it in the HTML part as "`<[NAME OF COMPONENT] />`"
+
+* When using a variable, call the following: "`function [NAME OF COMPONENT]({[NAME OF VARIABLE]}) {`"
+  * And then `<[NAME OF COMPONENT] [NAME OF VARIABLE]=[VALUE] />`
 
 ### Basic-ish layout guide:
 
