@@ -1,3 +1,22 @@
+## Project Set-Up
+
+```
+[NAME OF WORKSPACE]/
+
+├─ [NODE.JS DOWNLOAD]/
+
+├─ [NAME OF PROJECT]/
+
+│  ├─ public/
+│  │  ├─ [ANY PUBLIC GRAPHICS (usually .svg)]
+
+│  ├─ src/
+│  │  ├─ [APP FILE (.js)]
+│  │  ├─ [STYLESHEET FILE (.css)]
+
+│  ├─ package.json
+```
+
 ***
 
 ### Basic-ish layout guide:
