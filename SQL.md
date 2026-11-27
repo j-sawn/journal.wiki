@@ -9,3 +9,25 @@
   * SQLITE only: STRFTIME('%Y-%m', your_date_column)
   * MySQL only: DATE_FORMAT(attribute, '%Y-%m') to change the formatting of SQL entries
 * COALESCE(attribute, 0) AS new_attribute to convert NULLs to a different value (in this case: 0)
+* JOINS
+  * LEFT
+  * RIGHT
+  * FULL OUTER
+  * CROSS (1-1 pairings for each attribute from both tables)
+
+CODE SNIPPETS AS A REFERENCE:
+
+```sql
+SELECT s.student_id, s.student_name, sub.subject_name, COUNT(e.subject_name) AS attended_exams
+FROM Students
+AS s
+CROSS JOIN 
+    Subjects
+AS sub
+LEFT JOIN
+    Examinations
+AS e
+ON s.student_id = e.student_id AND sub.subject_name = e.subject_name
+GROUP BY s.student_id, s.student_name, sub.subject_name
+ORDER BY s.student_id, sub.subject_name
+```
