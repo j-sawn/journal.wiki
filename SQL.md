@@ -8,3 +8,4 @@
   * POSTGRESQL only: TO_CHAR(your_date_column, 'YYYY-MM')
   * SQLITE only: STRFTIME('%Y-%m', your_date_column)
   * MySQL only: DATE_FORMAT(attribute, '%Y-%m') to change the formatting of SQL entries
+* COALESCE(attribute, 0) AS new_attribute to convert NULLs to a different value (in this case: 0)
