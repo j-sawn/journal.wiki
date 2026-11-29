@@ -22,6 +22,8 @@
     * WHEN (condition) THEN action_to_do
   * END" (usually for labelling)
   * ^ By order of appearance
+* ORDER BY LENGTH: LENGTH(b.title)
+* CONTAINS STRING: WHERE attribute LIKE "%value%" (where % = WILDCAARD)
 
 ## CODE SNIPPETS AS A REFERENCE:
 
@@ -73,3 +75,61 @@ AS b
 ORDER BY b.rating DESC, b.title ASC
 LIMIT 1)
 ```
+
+
+
+
+
+
+# TODO:
+
+## Core querying
+
+- [ ] SELECT, FROM, WHERE, ORDER BY, LIMIT
+- [ ] Filtering with IN, BETWEEN, LIKE, IS NULL (NULL is never equal to anything, even itself, so use IS NULL, not = NULL)
+- [ ] Order of execution: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. This explains why you can't use a SELECT alias in WHERE.
+
+## Joins
+
+- [ ] INNER, LEFT, RIGHT, FULL OUTER, CROSS
+- [ ] Most real-world work is INNER and LEFT.
+- [ ] Watch for accidental row multiplication when joining on non-unique keys.
+
+## Aggregation
+
+- [ ] COUNT, SUM, AVG, MIN, MAX with GROUP BY
+- [ ] WHERE filters rows before grouping, while HAVING filters groups after.
+- [ ] COUNT(*) counts rows, but COUNT(col) skips NULLs.
+
+## Intermediate skills that set people apart
+
+- [ ] Subqueries and CTEs (WITH ... AS), which make complex queries readable
+- [ ] Window functions: ROW_NUMBER(), RANK(), LAG()/LEAD(), running totals with SUM() OVER (...)
+- [ ] CASE WHEN for conditional logic
+- [ ] UNION vs. UNION ALL (the latter is faster and keeps duplicates)
+- [ ] EXISTS vs. IN
+- [ ] Date and string functions, which vary by database
+
+## Data modification and design
+
+- [ ] INSERT, UPDATE, DELETE. Always double-check your WHERE clause, or run it as a SELECT first.
+- [ ] Transactions (BEGIN, COMMIT, ROLLBACK) and ACID properties
+- [ ] Primary keys, foreign keys, constraints
+- [ ] Normalization basics (1NF through 3NF)
+
+## Performance
+
+- [ ] Indexes: what they speed up and what they cost on writes
+- [ ] Reading an execution plan (EXPLAIN)
+- [ ] Avoiding SELECT * and functions on indexed columns in WHERE
+
+## Security
+
+- [ ] SQL injection: always use parameterized queries and never concatenate user input into SQL.
+
+## Common interview and real-life gotchas
+
+- [ ] Finding duplicates (GROUP BY ... HAVING COUNT(*) > 1)
+- [ ] Nth highest value (window functions or LIMIT/OFFSET)
+- [ ] Deleting duplicates while keeping one row
+- [ ] NULL behavior in comparisons, joins, and aggregates
