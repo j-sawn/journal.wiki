@@ -1,4 +1,6 @@
-* ALIASes are important when retrieving tables
+## OBSERVATIONS AND DOTPOINTS
+
+* Aliases are important when retrieving tables
 * LEFT, RIGHT (and FULL by proxy) JOINs are visual
 * You can ORDER BY aggregate functions (i.e. ORDER BY COUNT(*))
 * You can LIMIT by adding LIMIT 1 or something to your query
@@ -9,13 +11,20 @@
   * SQLITE only: STRFTIME('%Y-%m', your_date_column)
   * MySQL only: DATE_FORMAT(attribute, '%Y-%m') to change the formatting of SQL entries
 * COALESCE(attribute, 0) AS new_attribute to convert NULLs to a different value (in this case: 0)
+  * COALESCE(NULLIF(col, ''), 'Fallback') for custom values
 * JOINS
   * LEFT
   * RIGHT
   * FULL OUTER
   * CROSS (1-1 pairings for each attribute from both tables)
+  * HINT: You can use "WHERE key IS NULL" to select data from a table that does not appear in any other table
+* IF-ELSE
+  * "CASE 
+    * WHEN (condition) THEN action_to_do
+  * END" (usually for labelling)
+  * ^ By order of appearance
 
-CODE SNIPPETS AS A REFERENCE:
+## CODE SNIPPETS AS A REFERENCE:
 
 ```sql
 SELECT s.student_id, s.student_name, sub.subject_name, COUNT(e.subject_name) AS attended_exams
