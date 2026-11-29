@@ -25,6 +25,7 @@
 
 ## CODE SNIPPETS AS A REFERENCE:
 
+CROSS JOIN USAGE:
 ```sql
 SELECT s.student_id, s.student_name, sub.subject_name, COUNT(e.subject_name) AS attended_exams
 FROM Students
@@ -38,4 +39,37 @@ AS e
 ON s.student_id = e.student_id AND sub.subject_name = e.subject_name
 GROUP BY s.student_id, s.student_name, sub.subject_name
 ORDER BY s.student_id, sub.subject_name
+```
+
+COMBINING TWO QUERIES:
+```
+(# User
+SELECT a.name AS results
+FROM
+    (SELECT u.name, COUNT(DISTINCT mr.movie_id) AS movies
+    FROM MovieRating AS mr
+    JOIN Users AS u
+    ON mr.user_id = u.user_id
+    GROUP BY mr.user_id)
+AS a
+ORDER BY a.movies DESC, a.name ASC
+LIMIT 1)
+
+UNION ALL
+
+(# Movie
+SELECT b.title AS results
+FROM
+    (SELECT m.title, AVG(mr.rating) AS rating
+    FROM 
+        (SELECT *
+        FROM MovieRating
+        WHERE created_at LIKE '2020-02%') 
+    AS mr
+    JOIN Movies AS m
+    ON mr.movie_id = m.movie_id
+    GROUP BY mr.movie_id)
+AS b
+ORDER BY b.rating DESC, b.title ASC
+LIMIT 1)
 ```
